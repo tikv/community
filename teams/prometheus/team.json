@@ -17,7 +17,7 @@
     "reviewers": [],
 
     "repositories": [
-        "rust-prometheus",
-        "rfcs"
+        "rfcs",
+        "rust-prometheus"
     ]    
 }

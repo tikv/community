@@ -1,0 +1,21 @@
+name: Team metadata order
+on:
+  pull_request:
+    paths:
+      - 'teams/**/team.json'
+      - 'scripts/check_team_order.py'
+      - 'scripts/test_check_team_order.py'
+      - '.github/workflows/team-order.yml'
+  push:
+    paths:
+      - 'teams/**/team.json'
+      - 'scripts/check_team_order.py'
+      - 'scripts/test_check_team_order.py'
+      - '.github/workflows/team-order.yml'
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - run: python3 scripts/check_team_order.py
